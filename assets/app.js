@@ -26,7 +26,6 @@ function details(g) {
     ttbFull: i.ttb?.full ? `${i.ttb.full} h` : '',
     critic: i.critic ?? null,
     summary: i.summary ?? '',
-    series: i.series ?? '',
     bundle: i.bundle?.length ?? 0, // how many games, when this is a bundle
   };
 }
@@ -460,10 +459,10 @@ function cardHTML(g) {
   const year = i?.year ?? g.released.year ?? '—';
   const stats = [[d.ttb ? `~${d.ttb}` : '—', 'To finish'], [d.ttbFull || '—', 'For 100%'], [year, 'Released']]
     .map(([v, k]) => `<div><b>${esc(v)}</b><small>${k}</small></div>`).join('');
-  const rarity = g.award ? `★ ${awardLabel(g.award)}` : d.series;
-  // The latest step in the journal: when it was played, or when it was started.
-  const when = g.status === 'played' ? (g.finished ?? g.started ? `Played ${fmt(g.finished ?? g.started)}` : 'Before the journal')
-    : g.status === 'playing' && g.started ? `Started ${fmt(g.started)}` : '';
+  // The bottom bar: the Game of the Year win on the left, the days played on the right, each only when known.
+  const days = g.started ? daysBetween(g.started, g.finished ?? today) + 1 : 0;
+  const foot = (g.award ? `<span class="rar">${esc(`★ ${awardLabel(g.award)}`)}</span>` : '')
+    + (days ? `<span class="tc-days"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${days} ${days === 1 ? 'day' : 'days'}</span>` : '');
   const link = i?.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">IGDB ↗</a>` : '';
   // Developer, then publisher; one line when they are the same company.
   const makers = [d.dev, d.pub !== d.dev && d.pub].filter(Boolean)
@@ -480,7 +479,7 @@ function cardHTML(g) {
             <div class="tc-type"><span>${esc(type)}</span></div>
             ${d.summary ? `<p class="tc-text">${esc(d.summary)}</p>` : ''}
             <div class="tc-stats">${stats}</div>
-            <div class="tc-foot">${when ? `<span>${esc(when)}</span>` : ''}<span class="rar">${esc(rarity)}</span><span>${g.fav ? `FAV #${g.fav}` : ''}</span></div>
+            <div class="tc-foot">${foot}</div>
           </div>
           <span class="tc-glare"></span>
         </div>

@@ -403,7 +403,9 @@ html.locked .bar-tint { display: block; }
 .tc-stats div { min-width: 0; padding: 1.7cqw 1.4cqw; border-radius: 2.1cqw; text-align: center; background: rgba(255, 255, 255, .05); }
 .tc-stats b { display: block; font-size: 4cqw; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tc-stats small { display: block; margin-top: .3cqw; font-size: 2.4cqw; font-weight: 800; letter-spacing: .12em; color: var(--text-3); }
-.tc-foot { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; white-space: nowrap; font-size: 2.9cqw; font-weight: 700; letter-spacing: .06em; color: var(--text-3); }
+.tc-foot { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; min-height: 1.2em; line-height: 1.2; white-space: nowrap; font-size: 2.9cqw; font-weight: 700; letter-spacing: .06em; color: var(--text-3); }
+.tc-days { margin-left: auto; display: inline-flex; align-items: center; gap: 1cqw; }
+.tc-days svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .tc-foot .rar { overflow: hidden; text-overflow: ellipsis; color: var(--rar, var(--text-2)); }
 .tc[data-rar="win"] { --rar: #ffd60a; --sparkle: .8; }
 .tc-glitter, .tc-glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
