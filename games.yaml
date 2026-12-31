@@ -8,7 +8,8 @@
 #              IGDB (a bundle is one entry)
 #   released:  2026-09-03, 2027, 2027 Q3 or tbd
 #   started:   2026-12-01  (when you started playing)
-#   finished:  2026-12-24  (when you finished or stopped)
+#   finished:  2026-12-24  (when you finished or stopped), or only 2026-04 or
+#              2026 when that's all you know
 #   igdb_id:   optional, lets scripts/fetch-igdb.mjs find the exact game
 #   cover:     optional, another IGDB picture as the cover: the image ID at the
 #              end of its link (ar64tz in .../t_cover_big_2x/ar64tz.jpg)

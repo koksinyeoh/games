@@ -119,10 +119,13 @@ function trip(games, today, year) {
   const ev = [];
   // One stop a game: where it started, or where it finished if it started in an earlier year.
   for (const g of games) {
-    const date = inTrip(g.started) ? g.started : inTrip(g.finished) ? g.finished : null;
+    const date = inTrip(g.started) ? g.started : inTrip(g.finished) && g.finishedPart !== 'year' ? g.finished : null;
     if (date) ev.push({ date, g });
   }
   ev.sort((a, b) => b.date - a.date);
+  // Games known only to have been finished this year share one sign at the start of the trip.
+  const someday = games.filter(g => !inTrip(g.started) && g.finishedPart === 'year' && g.finished.getFullYear() === year);
+  if (someday.length) ev.unshift({ date: from, someday });
   let last = START;
   for (const e of ev) { e.s = Math.max(START + ((from - e.date) / DAY) * PER_DAY, last + GAP); last = e.s; }
   const yearEnd = Math.max(START + ((from - y0) / DAY) * PER_DAY, last + 12);
@@ -907,6 +910,25 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
     tags.push({ el, pos, s, vis: false });
   }
 
+  // A sign that counts games instead of showing one: those from before the journal, or from sometime in a year.
+  function countBoard(s, side, n, line) {
+    const played = n === 1 ? 'game played' : 'games played';
+    const tex = signTex((x, w) => {
+      x.fillStyle = '#fa2d48';
+      x.fillRect(0, 0, w, 14);
+      x.textAlign = 'center';
+      x.fillStyle = '#fff';
+      x.font = `800 250px ${FONT}`;
+      x.fillText(String(n), w / 2, 360);
+      x.font = `700 46px ${FONT}`;
+      x.fillStyle = 'rgba(255,255,255,.8)';
+      x.fillText(played, w / 2, 450);
+      x.fillText(line, w / 2, 510);
+    });
+    const pos = board(s, side, '#fa2d48', new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), 'concrete');
+    tag(s, pos, '#fa2d48', `${n} ${played}`, line, () => { location.hash = '#/'; });
+  }
+
   function dot(s, color, label, cls = '') {
     dots.push({ s, color, label, cls });
   }
@@ -980,11 +1002,16 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
   const lanes = [];
   for (const e of ev) {
     side = -side;
+    if (e.someday) {
+      countBoard(e.s + 3, side, e.someday.length, `sometime in ${year}`);
+      dot(e.s, '#fa2d48', `Sometime in ${year}`);
+      continue;
+    }
     const color = COLORS[e.g.status] ?? COLORS.played;
     const pos = board(e.s + 3, side, color, coverMat(e.g), BOARD_STYLES[e.g.hue % BOARD_STYLES.length]);
     // Both dates when there are both, the year once when they share it: 22 Mar – 28 Mar 2026.
     const { started: a, finished: b } = e.g;
-    const sub = a && b ? `${a.getFullYear() === b.getFullYear() ? fmt(a).replace(/ \d{4}$/, '') : fmt(a)} – ${fmt(b)}` : a ? `Started ${fmt(a)}` : `Finished ${fmt(b)}`;
+    const sub = a && b && !e.g.finishedPart ? `${a.getFullYear() === b.getFullYear() ? fmt(a).replace(/ \d{4}$/, '') : fmt(a)} – ${fmt(b)}` : a ? `Started ${fmt(a)}` : `Finished ${e.g.finishedLabel}`;
     tag(e.s, pos, color, e.g.name, sub, el => openPass(e.g, el));
     dot(e.s, color, e.g.name);
   }
@@ -1047,20 +1074,7 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
       x.fillText(`Back to ${older}  →`, w / 2, h / 2 + 4);
     }, gamesPlayed(playedIn(games, older, today)));
   } else if (undated) {
-    const startTex = signTex((x, w, h) => {
-      x.fillStyle = '#fa2d48';
-      x.fillRect(0, 0, w, 14);
-      x.textAlign = 'center';
-      x.fillStyle = '#fff';
-      x.font = `800 250px ${FONT}`;
-      x.fillText(String(undated), w / 2, 360);
-      x.font = `700 46px ${FONT}`;
-      x.fillStyle = 'rgba(255,255,255,.8)';
-      x.fillText('games played', w / 2, 450);
-      x.fillText('before the journal', w / 2, 510);
-    });
-    const pos = board(end + 30, -1, '#fa2d48', new THREE.MeshBasicMaterial({ map: startTex, toneMapped: false }), 'concrete');
-    tag(end + 30, pos, '#fa2d48', `${undated} games played`, 'before the journal', () => { location.hash = '#/'; });
+    countBoard(end + 30, -1, undated, 'before the journal');
     dot(end, '#fa2d48', 'Before the journal');
   }
 

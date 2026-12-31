@@ -5,6 +5,7 @@ const now = new Date();
 const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const fmt = d => dayFmt.format(d);
+const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
 
 // The IGDB details of a game, ready to show.
 // "Role-playing (RPG)" → "RPG", "Hack and slash/Beat 'em up" → "Hack and slash"
@@ -74,6 +75,18 @@ function parseDay(v) {
   return m ? new Date(+m[1], m[2] - 1, +m[3]) : null;
 }
 
+// finished can also be only a month (2026-04) or a year (2026) when that is all that's known:
+// the game then sits in the middle of that month, or somewhere in that year.
+function parseFinish(v) {
+  const d = parseDay(v);
+  if (d) return { finished: d, finishedLabel: fmt(d), finishedPart: null };
+  const m = /^(\d{4})(?:-(\d{1,2}))?$/.exec(String(v ?? '').trim());
+  if (!m) return { finished: null, finishedLabel: '', finishedPart: null };
+  return m[2]
+    ? { finished: new Date(+m[1], m[2] - 1, 15), finishedLabel: monthFmt.format(new Date(+m[1], m[2] - 1, 1)), finishedPart: 'month' }
+    : { finished: new Date(+m[1], 6, 1), finishedLabel: m[1], finishedPart: 'year' };
+}
+
 function parseRelease(v) {
   const s = String(v ?? '').trim();
   if (!s) return { label: '', date: null, exact: false };
@@ -97,7 +110,7 @@ function makeGame(e, status, i, ctx) {
     status,
     released,
     started: parseDay(e.started),
-    finished: parseDay(e.finished),
+    ...parseFinish(e.finished),
     igdb,
     award: igdb?.goty ? { year: igdb.goty, game: igdb.gotyGame ?? null } : null, // The Game Awards, Game of the Year
     hue: hash(name) % 360,
@@ -326,7 +339,7 @@ function renderTop(favs) {
 
 function cardSub(g) {
   const r = g.released;
-  const when = g.status === 'played' ? (g.finished ? fmt(g.finished) : r.year ?? r.label) : r.label;
+  const when = g.status === 'played' ? (g.finished ? g.finishedLabel : r.year ?? r.label) : r.label;
   return [details(g).studio, when].filter(Boolean).join(' · ');
 }
 
@@ -447,8 +460,8 @@ const ROW_ICON = {
 function journalRows(g) {
   const rows = [[STATUS_ICON[g.status], 'Status', STATUS[g.status].pass]];
   if (g.started) rows.push([ROW_ICON.started, 'Started', fmt(g.started)]);
-  if (g.finished) rows.push([ROW_ICON.finished, 'Finished', fmt(g.finished)]);
-  if (g.started) rows.push([ROW_ICON.days, g.finished ? 'Days' : 'Day', String(daysBetween(g.started, g.finished ?? today) + 1)]);
+  if (g.finished) rows.push([ROW_ICON.finished, 'Finished', g.finishedLabel]);
+  if (g.started && !g.finishedPart) rows.push([ROW_ICON.days, g.finished ? 'Days' : 'Day', String(daysBetween(g.started, g.finished ?? today) + 1)]);
   if (!g.started && !g.finished && g.status === 'played') rows.push([ROW_ICON.before, 'Dates', 'Before the journal']);
   if (g.fav) rows.push([ROW_ICON.fav, 'Favourite', `#${g.fav}`]);
   const r = g.released;
@@ -471,7 +484,7 @@ function cardHTML(g) {
   const stats = [[d.ttb ? `~${d.ttb}` : '—', 'To finish'], [d.ttbFull || '—', 'For 100%'], [year, 'Released']]
     .map(([v, k]) => `<div><b>${esc(v)}</b><small>${k}</small></div>`).join('');
   // The bottom bar: the Game of the Year win on the left, the days played on the right, each only when known.
-  const days = g.started ? daysBetween(g.started, g.finished ?? today) + 1 : 0;
+  const days = g.started && !g.finishedPart ? daysBetween(g.started, g.finished ?? today) + 1 : 0;
   const foot = (g.award ? `<span class="rar">${esc(`★ ${awardLabel(g.award)}`)}</span>` : '')
     + (days ? `<span class="tc-days"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${days} ${days === 1 ? 'day' : 'days'}</span>` : '');
   const link = i?.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">IGDB ↗</a>` : '';
