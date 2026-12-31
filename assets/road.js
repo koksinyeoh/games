@@ -840,6 +840,9 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
     scene.add(instances(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9 }), cover));
   }
 
+  // Weathered wood that stays brown on its shaded side: the telephone poles and the frames of the signs over the road.
+  const wood = new THREE.MeshStandardMaterial({ color: '#9c7556', emissive: '#2e1f14', roughness: 0.95 });
+
   /* Telephone poles and wires, Route 66 style */
   {
     const poles = [], wire = [];
@@ -862,7 +865,7 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
       }
       prev = ends;
     }
-    scene.add(instances(poleGeo(), new THREE.MeshStandardMaterial({ color: '#3a2a2a', roughness: 0.9 }), poles));
+    scene.add(instances(poleGeo(), wood, poles));
     const wg = new THREE.BufferGeometry();
     wg.setAttribute('position', new THREE.Float32BufferAttribute(wire, 3));
     scene.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: '#140c16', transparent: true, opacity: 0.8 })));
@@ -960,13 +963,13 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
     grp.rotation.y = f.yaw;
     const span = HALF + 1.8;
     for (const x of [-span, span]) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.28, 7.2, 0.28), dark);
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.28, 7.2, 0.28), wood);
       post.position.set(x, 3.6, 0);
       const lamp = glowSprite('#ff5a6e', 1.3, 0.8);
       lamp.position.set(x, 7.5, 0);
       grp.add(post, lamp);
     }
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(span * 2 + 0.28, 0.32, 0.32), dark);
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(span * 2 + 0.28, 0.32, 0.32), wood);
     beam.position.y = 7.1;
     const tall = sub ? 1.5 : 1;
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.6 * tall), new THREE.MeshBasicMaterial({ map: canvasTex(1024, 256 * tall, (x, w, h) => {
@@ -1007,7 +1010,7 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
       x.fillStyle = '#fff';
       x.fillText(String(year), w / 2, h / 2 + 6);
     }
-  }, thisYear ? `${gamesPlayed(playedIn(games, year, today))} in ${year}` : gamesPlayed(playedIn(games, year, today)));
+  }, gamesPlayed(playedIn(games, year, today)));
   if (thisYear) {
     const lineGeo = new THREE.PlaneGeometry(HALF * 2, 0.32);
     lineGeo.rotateX(-Math.PI / 2);
@@ -1489,6 +1492,11 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
     wantLook.set(a.x, 1.3, a.z);
     const k = dt ? 1 - Math.exp(-dt * 6) : 1;
     camPos.lerp(want, k);
+    // Going forward the camera falls a little behind; backing up, the same lag would bring it over the car,
+    // so it never comes closer than `back` along the road.
+    const c = at(s, 0), t = at(s - 1, 0), fx = c.x - t.x, fz = c.z - t.z;
+    const d = (c.x - camPos.x) * fx + (c.z - camPos.z) * fz;
+    if (d < back) { camPos.x -= fx * (back - d); camPos.z -= fz * (back - d); }
     look.lerp(wantLook, k);
     camera.position.copy(camPos);
     camera.lookAt(look);
