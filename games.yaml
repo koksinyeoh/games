@@ -62,9 +62,9 @@ wishlist:
     released: tbd
   - name: Welcome to Lightford
     released: tbd
-  - name: BioShock (new entry)
+  - name: "BioShock: Memento Mori"
     released: tbd
-  - name: Fallout 3
+  - name: Fallout 3 Remastered
     released: tbd
   - name: God of War Trilogy Remake
     released: tbd
@@ -72,13 +72,13 @@ wishlist:
     released: tbd
   - name: When Sirens Fall Silent
     released: tbd
-  - name: "Fallout: New Vegas"
+  - name: "Fallout: New Vegas Remastered"
     released: tbd
   - name: "Black Myth: Zhong Kui"
     released: tbd
   - name: Exekiller
     released: tbd
-  - name: "The Vernyhorn: Song of the Swallow"
+  - name: The Vernyhorn
     released: tbd
   - name: Into the Fire
     released: tbd
@@ -132,8 +132,6 @@ wishlist:
     released: 2026-05-07
   - name: "Black Myth: Wukong"
     released: 2024-08-20
-  - name: Elden Ring
-    released: 2022-02-25
 
 played:
   - name: "The Witcher 3: Wild Hunt Remastered"
