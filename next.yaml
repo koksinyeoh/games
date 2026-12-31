@@ -1,0 +1,23 @@
+# next.yaml: three games to play next. Claude rewrites this file every time
+# games.yaml changes; CLAUDE.md says how the picks are made. The first pick
+# is shown largest.
+#
+#   name:      the game's title
+#   from:      backlog, wishlist or new (not in games.yaml yet)
+#   released:  only for new games, YYYY-MM-DD
+#   ps_plus:   true when it is in the PS Plus Game Catalog (Singapore)
+#   why:       one sentence in double quotes, tied to games already played
+
+updated: 2026-12-31
+
+picks:
+  - name: Mass Effect Legendary Edition
+    from: backlog
+    ps_plus: true
+    why: "BioWare's original story-led trilogy, the one before Mass Effect: Andromeda, with choices that carry through all three games the way they did in Detroit: Become Human, and it joined the PS Plus catalog on 15 December."
+  - name: 007 First Light
+    from: backlog
+    why: "IO Interactive, the studio behind Hitman: World of Assassination that you're playing now, telling a young Bond's story in third person in the spirit of Uncharted, at around 15 hours a short break after GTA VI."
+  - name: Metro Saga Bundle
+    from: backlog
+    why: "Story-first shooters where first person serves the story, as in BioShock and Still Wakes the Deep, and you can finish them before Metro 2039 arrives on 4 February."

@@ -1,0 +1,272 @@
+# games.yaml: the one file that holds everything.
+#
+# Each section is a status, newest release first: the site shows them in this
+# order. To move a game, cut its entry and paste it under another section.
+# Only `name` is required.
+#
+#   name:      the exact edition or bundle you played, by its official title on
+#              IGDB (a bundle is one entry)
+#   released:  2026-09-03, 2027, 2027 Q3 or tbd
+#   started:   2026-12-01  (when you started playing)
+#   finished:  2026-12-24  (when you finished or stopped)
+#   igdb_id:   optional, lets scripts/fetch-igdb.mjs find the exact game
+#   cover:     optional, another IGDB picture as the cover: the image ID at the
+#              end of its link (ar64tz in .../t_cover_big_2x/ar64tz.jpg)
+#
+# favourites: your top list, in order, by exact name. Five or ten, your call.
+
+favourites:
+  - "Grand Theft Auto VI: Ultimate Edition"
+  - "The Witcher 3: Wild Hunt Remastered"
+  - The Last of Us Complete
+  - Red Dead Redemption 2
+  - Days Gone
+
+playing:
+  - name: "Grand Theft Auto VI: Ultimate Edition"
+    released: 2026-11-19
+    started: 2026-12-21
+  - name: "Hitman: World of Assassination"
+    released: 2023-01-26
+
+backlog:
+  - name: "The Witcher 3: Wild Hunt – Songs of the Past"
+    released: 2027
+  - name: "God of War: Laufey"
+    released: 2027-05-20
+  - name: Until Dawn 2
+    released: 2027-01-28
+  - name: Control Resonant
+    released: 2026-09-24
+  - name: "Assassin's Creed Black Flag Resynced"
+    released: 2026-07-09
+  - name: 007 First Light
+    released: 2026-05-27
+  - name: "Mouse: P.I. for Hire"
+    released: 2026-04-16
+  - name: Cyberpunk 2077 Ultimate Edition
+    released: 2023-09-26
+  - name: "Bramble: The Mountain King"
+    released: 2023-04-27
+  - name: Forza Horizon 5
+    released: 2021-11-09
+  - name: Mass Effect Legendary Edition
+    released: 2021-05-14
+  - name: Metro Saga Bundle
+    released: 2020-12-14
+  - name: Call of the Sea
+    released: 2020-12-08
+
+wishlist:
+  - name: "The Lord of the Rings: Legolas"
+    released: tbd
+  - name: Welcome to Lightford
+    released: tbd
+  - name: BioShock (new entry)
+    released: tbd
+  - name: Fallout 3
+    released: tbd
+  - name: God of War Trilogy Remake
+    released: tbd
+  - name: Max Payne 1 & 2 Remake
+    released: tbd
+  - name: When Sirens Fall Silent
+    released: tbd
+  - name: "Fallout: New Vegas"
+    released: tbd
+  - name: "Black Myth: Zhong Kui"
+    released: tbd
+  - name: Exekiller
+    released: tbd
+  - name: "The Vernyhorn: Song of the Swallow"
+    released: tbd
+  - name: Into the Fire
+    released: tbd
+  - name: Recur
+    released: tbd
+  - name: Last Sentinel
+    released: tbd
+  - name: Little Devil Inside
+    released: tbd
+  - name: "Tomb Raider: Catalyst"
+    released: 2028
+  - name: The Witcher IV
+    released: 2028
+  - name: The Lost Wild
+    released: 2027
+  - name: The Wolf Among Us 2
+    released: 2027
+  - name: "Satellite Odyssey: Jupiter"
+    released: 2027
+  - name: No Law
+    released: 2027
+  - name: Long Gone
+    released: 2027
+  - name: Crop
+    released: 2027
+  - name: "Ikuma: The Frozen Compass"
+    released: 2027
+  - name: Hello Sunshine
+    released: 2027
+  - name: Clockwork Revolution
+    released: 2027
+  - name: Judas
+    released: 2027
+  - name: Spine
+    released: 2027 Q3
+  - name: "The Expanse: Osiris Reborn"
+    released: 2027 Q2
+  - name: "Into the Dead: Our Darkest Days"
+    released: 2027-03-10
+  - name: "Tomb Raider: Legacy of Atlantis"
+    released: 2027-02-12
+  - name: Stranger Than Heaven
+    released: 2027-01-15
+  - name: Phantom Blade Zero
+    released: 2026-10-29
+  - name: Silver Pines
+    released: 2026-10-08
+  - name: Forever Ago
+    released: 2026-10-08
+  - name: Mixtape
+    released: 2026-05-07
+  - name: "Black Myth: Wukong"
+    released: 2024-08-20
+  - name: Elden Ring
+    released: 2022-02-25
+
+played:
+  - name: "The Witcher 3: Wild Hunt Remastered"
+    released: 2026-09-29
+  - name: The Blood of Dawnwalker
+    released: 2026-09-03
+  - name: "Mafia: The Omerta Collection"
+    released: 2026-08-14
+  - name: Replaced
+    released: 2026-04-14
+  - name: Cairn
+    released: 2026-01-29
+  - name: Dispatch
+    released: 2025-10-22
+  - name: "Eriksholm: The Stolen Dream"
+    released: 2025-07-15
+  - name: "Death Stranding 2: On the Beach"
+    released: 2025-06-26
+  - name: "Clair Obscur: Expedition 33"
+    released: 2025-04-24
+  - name: The Last of Us Complete
+    released: 2025-04-10
+  - name: Until Dawn
+    released: 2024-10-04
+  - name: Still Wakes the Deep
+    released: 2024-06-18
+  - name: Red Dead Redemption
+    released: 2023-08-17
+  - name: "Oxenfree II: Lost Signals"
+    released: 2023-07-12
+  - name: Dredge
+    released: 2023-03-30
+  - name: Hogwarts Legacy
+    released: 2023-02-10
+  - name: "God of War Ragnarök"
+    released: 2022-11-09
+    cover: ar64tz
+  - name: Stray
+    released: 2022-07-19
+  - name: The Quarry Deluxe Edition
+    released: 2022
+  - name: "Uncharted: Legacy of Thieves Collection"
+    released: 2022
+  - name: Death Stranding Director's Cut
+    released: 2021-09-24
+  - name: Ghost of Tsushima Director's Cut
+    released: 2021-08-20
+  - name: Road 96
+    released: 2021-08-16
+  - name: "Tomb Raider: Definitive Survivor Trilogy"
+    released: 2021-03-18
+  - name: Control Ultimate Edition
+    released: 2019-08-27
+  - name: "A Plague Tale: Innocence"
+    released: 2019-05-14
+  - name: Days Gone
+    released: 2019-04-26
+  - name: Red Dead Redemption 2
+    released: 2018-10-26
+  - name: Vampyr
+    released: 2018-06-05
+  - name: "Detroit: Become Human"
+    released: 2018-05-25
+  - name: God of War
+    released: 2018-04-20
+  - name: Far Cry 5
+    released: 2018-03-26
+  - name: L.A. Noire
+    released: 2017-11-14
+  - name: Dishonored Complete Collection
+    released: 2017-09-15
+  - name: What Remains of Edith Finch
+    released: 2017-04-24
+  - name: "Mass Effect: Andromeda"
+    released: 2017-03-21
+  - name: Bully Anniversary Edition
+    released: 2016-12-07
+  - name: Watch Dogs 2
+    released: 2016-11-15
+  - name: "BioShock: The Collection"
+    released: 2016-09-13
+  - name: Inside
+    released: 2016-06-29
+  - name: "Mirror's Edge Catalyst"
+    released: 2016-06-07
+  - name: Quantum Break
+    released: 2016
+  - name: Firewatch
+    released: 2016
+  - name: Oxenfree
+    released: 2016
+  - name: Fallout 4
+    released: 2015
+  - name: "Uncharted: The Nathan Drake Collection"
+    released: 2015-10-07
+  - name: Mad Max
+    released: 2015-09-01
+  - name: "Assassin's Creed Rogue"
+    released: 2014-11-11
+  - name: "Assassin's Creed Unity"
+    released: 2014-11-11
+  - name: "Sleeping Dogs: Definitive Edition"
+    released: 2014-10-10
+  - name: Watch Dogs
+    released: 2014-05-26
+  - name: inFamous Second Son
+    released: 2014-03-21
+  - name: "The Walking Dead: Season Two"
+    released: 2013-12-17
+  - name: The Wolf Among Us
+    released: 2013-10-11
+  - name: "Beyond: Two Souls"
+    released: 2013-10-08
+  - name: Grand Theft Auto V
+    released: 2013-09-17
+  - name: Saints Row IV
+    released: 2013-08-20
+  - name: Gone Home
+    released: 2013-08-15
+  - name: "Papers, Please"
+    released: 2013-08-08
+  - name: "Need for Speed: Most Wanted"
+    released: 2012-10-30
+  - name: Prototype 2
+    released: 2012-04-24
+  - name: The Walking Dead
+    released: 2012-04-24
+  - name: Journey
+    released: 2012-03-13
+  - name: "Grand Theft Auto IV: Complete Edition"
+    released: 2010-10-26
+  - name: Heavy Rain
+    released: 2010-02-18
+  - name: "Grand Theft Auto: San Andreas"
+    released: 2004
+  - name: RollerCoaster Tycoon

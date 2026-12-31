@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08080b">
+  <meta name="description" content="A game journal: what I'm playing, what I've played and what I'll play next.">
+  <title>Games</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23131234'/%3E%3Cstop offset='.55' stop-color='%233a3164'/%3E%3Cstop offset='1' stop-color='%23d48ea6'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect width='64' height='64' rx='14'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='64' height='64' fill='url(%23s)'/%3E%3Ccircle cx='32' cy='35' r='11' fill='%23ffc2a6'/%3E%3Crect y='35' width='64' height='29' fill='%231d1a38'/%3E%3Cpath d='M8 64 30 35h4l22 29z' fill='%233d3866'/%3E%3Cpath d='M32 61v-5M32 51v-4M32 43.5v-2.5' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+  <!-- The iPhone Home Screen icon, which Safari also uses where it skips the SVG -->
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://images.igdb.com" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <!-- three is jsDelivr's minified build of three.module.js: a third of the download -->
+  <script type="importmap">
+    {
+      "imports": {
+        "yaml": "https://cdn.jsdelivr.net/npm/yaml@2.9.1/+esm",
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/+esm",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- Fetched alongside app.js instead of after it -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/yaml@2.9.1/+esm">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body data-view="library">
+  <div class="sky" aria-hidden="true"></div>
+  <i class="bar-tint" aria-hidden="true"></i>
+  <canvas class="sky-fx" aria-hidden="true"></canvas>
+
+  <main id="library" class="view">
+    <header class="page-head">
+      <h1>Library</h1>
+    </header>
+
+    <div class="lead">
+      <section id="now" class="now" aria-label="Now playing"></section>
+      <section id="soon-block" class="soon-block" hidden>
+        <div class="block-head"><h2>Coming soon</h2><span>From your wishlist</span></div>
+        <ol id="soon" class="soon"></ol>
+      </section>
+    </div>
+
+    <section class="block">
+      <div class="block-head"><h2>Favourites</h2></div>
+      <ol id="top" class="top"></ol>
+    </section>
+
+    <section class="block" id="shelf">
+      <div class="seg-wrap">
+        <div class="seg" id="seg" role="tablist" aria-label="Status">
+          <span class="seg-thumb" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="more" class="sentinel" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <main id="next" class="view">
+    <header class="page-head">
+      <h1>Next up</h1>
+    </header>
+    <ol id="picks" class="picks"></ol>
+  </main>
+
+  <section id="road" class="view" aria-label="Rewind: a road trip back through your years">
+    <canvas id="road-canvas"></canvas>
+    <div id="road-ui"></div>
+    <div id="road-spacer"></div>
+  </section>
+
+  <nav class="tabbar" aria-label="Views">
+    <span class="tab-pill" aria-hidden="true"></span>
+    <a href="#/" data-tab="library">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3.5" width="11" height="14.5" rx="2.2"/><path d="M5 7.5v11a2.2 2.2 0 0 0 2.2 2.2h8.3"/></svg>
+      <span>Library</span>
+    </a>
+    <a href="#/road" data-tab="road">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 13.2A7.6 7.6 0 1 0 6.9 6.4"/><path d="M4.2 3.8v4.1h4.1"/><path d="M12 8.2v4.1l2.7 1.7"/></svg>
+      <span>Rewind</span>
+    </a>
+    <a href="#/next" data-tab="next">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5z"/><path d="M18.5 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"/></svg>
+      <span>Next up</span>
+    </a>
+  </nav>
+
+  <div id="pass-layer" class="pass-layer" hidden></div>
+</body>
+</html>

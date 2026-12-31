@@ -1,0 +1,9 @@
+node_modules/
+_site/
+# Written by scripts/fetch-igdb.mjs; the deploy keeps its own copy between runs
+data/
+# Local installs with bun (the deploy uses npm, and yaml is pinned in package.json)
+bun.lock
+.DS_Store
+# The brief this site was built from; kept on this Mac only
+prompt.txt
