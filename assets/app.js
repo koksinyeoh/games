@@ -433,20 +433,31 @@ function initTilt() {
 
 /* ---------- Card (game detail) ---------- */
 
+// The icons beside the card's journal rows: status uses the game's own status icon.
+const ROW_ICON = {
+  started: '<path d="M8.5 5.5v13l10-6.5z"/>',
+  finished: '<path d="M6 20.5v-16"/><path d="M6 4.5h11.5l-2.5 4 2.5 4H6"/>',
+  days: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  before: '<path d="M4.6 13.2A7.6 7.6 0 1 0 6.9 6.4"/><path d="M4.2 3.8v4.1h4.1"/><path d="M12 8.2v4.1l2.7 1.7"/>',
+  fav: '<circle cx="12" cy="15" r="5.5"/><path d="m8.6 10.7-2.6-7.2M15.4 10.7l2.6-7.2M9 3.5h6"/>',
+  released: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>',
+  wait: '<path d="M7 3.5h10M7 20.5h10"/><path d="M8.5 3.5v2.2c0 2 1.3 3.6 3.5 6.3 2.2-2.7 3.5-4.3 3.5-6.3V3.5M8.5 20.5v-2.2c0-2 1.3-3.6 3.5-6.3 2.2 2.7 3.5 4.3 3.5 6.3v2.2"/>',
+};
+
 function journalRows(g) {
-  const rows = [['Status', STATUS[g.status].pass]];
-  if (g.started) rows.push(['Started', fmt(g.started)]);
-  if (g.finished) rows.push(['Finished', fmt(g.finished)]);
-  if (g.started) rows.push([g.finished ? 'Days' : 'Day', String(daysBetween(g.started, g.finished ?? today) + 1)]);
-  if (!g.started && !g.finished && g.status === 'played') rows.push(['Dates', 'Before the journal']);
-  if (g.fav) rows.push(['Favourite', `#${g.fav}`]);
+  const rows = [[STATUS_ICON[g.status], 'Status', STATUS[g.status].pass]];
+  if (g.started) rows.push([ROW_ICON.started, 'Started', fmt(g.started)]);
+  if (g.finished) rows.push([ROW_ICON.finished, 'Finished', fmt(g.finished)]);
+  if (g.started) rows.push([ROW_ICON.days, g.finished ? 'Days' : 'Day', String(daysBetween(g.started, g.finished ?? today) + 1)]);
+  if (!g.started && !g.finished && g.status === 'played') rows.push([ROW_ICON.before, 'Dates', 'Before the journal']);
+  if (g.fav) rows.push([ROW_ICON.fav, 'Favourite', `#${g.fav}`]);
   const r = g.released;
   if (r.label) {
     const future = !r.date || r.date > today;
-    rows.push([future ? 'Releases' : 'Released', r.label]);
-    if (future && r.exact) rows.push(['Out in', `${daysBetween(today, r.date)} days`]);
+    rows.push([ROW_ICON.released, future ? 'Releases' : 'Released', r.label]);
+    if (future && r.exact) rows.push([ROW_ICON.wait, 'Out in', `${daysBetween(today, r.date)} days`]);
   }
-  return rows.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+  return rows.map(([icon, k, v]) => `<div><span><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
 }
 
 function cardHTML(g) {

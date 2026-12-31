@@ -435,7 +435,9 @@ html.locked .bar-tint { display: block; }
 .tc-back h3 { font-size: 6.9cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
 .tc-rows { display: grid; gap: 3cqw; }
 .tc-rows div { display: flex; justify-content: space-between; gap: 3.4cqw; padding-bottom: 2.7cqw; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: 4.3cqw; }
-.tc-rows span { color: var(--text-2); }
+.tc-rows span { display: inline-flex; align-items: center; gap: 2.2cqw; color: var(--text-2); }
+.tc-rows svg { width: 4.8cqw; height: 4.8cqw; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tc-rows svg .fill { fill: currentColor; stroke: none; }
 .tc-rows b { font-weight: 650; text-align: right; }
 .tc-num { margin-top: auto; display: flex; justify-content: flex-end; align-items: center; gap: 3cqw; font-size: 3.4cqw; font-weight: 700; letter-spacing: .08em; color: var(--text-3); }
 .tc-num a { color: var(--text-2); text-decoration: none; letter-spacing: .02em; }
