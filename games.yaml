@@ -138,6 +138,8 @@ played:
     released: 2026-09-29
   - name: The Blood of Dawnwalker
     released: 2026-09-03
+    started: 2026-10-04
+    finished: 2026-10-18
   - name: "Mafia: The Omerta Collection"
     released: 2026-08-14
   - name: Replaced
@@ -150,14 +152,24 @@ played:
     released: 2025-07-15
   - name: "Death Stranding 2: On the Beach"
     released: 2025-06-26
+    started: 2026-03-22
+    finished: 2026-03-28
   - name: "Clair Obscur: Expedition 33"
     released: 2025-04-24
+    started: 2026-05-29
+    finished: 2026-05-31
   - name: The Last of Us Complete
     released: 2025-04-10
+    started: 2026-06-11
+    finished: 2026-06-28
   - name: Until Dawn
     released: 2024-10-04
+    started: 2026-07-03
+    finished: 2026-07-05
   - name: Still Wakes the Deep
     released: 2024-06-18
+    started: 2026-08-15
+    finished: 2026-08-16
   - name: Red Dead Redemption
     released: 2023-08-17
   - name: "Oxenfree II: Lost Signals"
@@ -168,11 +180,15 @@ played:
     released: 2023-02-10
   - name: "God of War Ragnarök"
     released: 2022-11-09
+    started: 2026-07-31
+    finished: 2026-08-10
     cover: ar64tz
   - name: Stray
     released: 2022-07-19
   - name: The Quarry Deluxe Edition
     released: 2022
+    started: 2026-07-19
+    finished: 2026-07-22
   - name: "Uncharted: Legacy of Thieves Collection"
     released: 2022
   - name: Death Stranding Director's Cut
@@ -183,8 +199,11 @@ played:
     released: 2021-08-16
   - name: "Tomb Raider: Definitive Survivor Trilogy"
     released: 2021-03-18
+    finished: 2026-11-14
   - name: Control Ultimate Edition
     released: 2019-08-27
+    started: 2026-03-29
+    finished: 2026-04-03
   - name: "A Plague Tale: Innocence"
     released: 2019-05-14
   - name: Days Gone
@@ -203,6 +222,7 @@ played:
     released: 2017-11-14
   - name: Dishonored Complete Collection
     released: 2017-09-15
+    finished: 2026-11-15
   - name: What Remains of Edith Finch
     released: 2017-04-24
   - name: "Mass Effect: Andromeda"
@@ -227,6 +247,8 @@ played:
     released: 2015
   - name: "Uncharted: The Nathan Drake Collection"
     released: 2015-10-07
+    started: 2026-06-01
+    finished: 2026-06-11
   - name: Mad Max
     released: 2015-09-01
   - name: "Assassin's Creed Rogue"
@@ -245,6 +267,8 @@ played:
     released: 2013-10-11
   - name: "Beyond: Two Souls"
     released: 2013-10-08
+    started: 2026-07-23
+    finished: 2026-07-27
   - name: Grand Theft Auto V
     released: 2013-09-17
   - name: Saints Row IV
