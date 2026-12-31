@@ -408,6 +408,9 @@ function buildCar() {
   const head = new THREE.MeshBasicMaterial({ color: '#fff4dc', toneMapped: false });
   const tail = new THREE.MeshBasicMaterial({ color: '#ff1e3c', toneMapped: false });
   const tails = [];
+  // Reversing lights: clear lenses beside the tail lights that shine white while the car backs up.
+  const rev = new THREE.MeshBasicMaterial({ color: '#4a4d55', toneMapped: false });
+  const revs = [];
   const lampGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.06, 16);
   lampGeo.rotateZ(Math.PI / 2);
   for (const z of [-0.58, 0.58]) {
@@ -419,9 +422,25 @@ function buildCar() {
     t.position.set(-2.31, 0.7, z);
     const tg = glowSprite('#ff2244', 1.1, 0.85);
     tg.position.set(-2.42, 0.7, z);
-    body.add(h, hg, t, tg);
+    const r = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.14), rev);
+    r.position.set(-2.31, 0.7, z * 0.52);
+    const rg = glowSprite('#ffffff', 1.25, 0);
+    rg.position.set(-2.42, 0.7, z * 0.52);
+    rg.userData.max = 1;
+    body.add(h, hg, t, tg, r, rg);
     tails.push(tg);
+    revs.push(rg);
   }
+  // and the white light they throw on the road behind
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({
+    map: glowTex, color: '#ffffff', transparent: true, opacity: 0, depthWrite: false,
+    blending: THREE.AdditiveBlending, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4,
+  }));
+  pool.position.set(-3.7, 0.06, 0);
+  pool.userData.max = 0.45;
+  body.add(pool);
+  revs.push(pool);
+  for (const r of revs) r.visible = false;
 
   const spot = new THREE.SpotLight('#ffe8c4', 70, 50, 0.5, 0.7, 1.2);
   spot.position.set(2.1, 0.8, 0);
@@ -462,7 +481,7 @@ function buildCar() {
   body.add(pipe);
   body.rotation.order = 'YXZ'; // y turns the model to face the road, then x rolls and z pitches it
 
-  return { car, body, wheels, tails, tail, exhaust: new THREE.Vector3(-2.5, 0.28, 0.5) };
+  return { car, body, wheels, tails, tail, rev, revs, exhaust: new THREE.Vector3(-2.5, 0.28, 0.5) };
 }
 
 // Exhaust smoke: a soft round puff with no bright core.
@@ -1125,7 +1144,8 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
   }
 
   /* The car */
-  const { car, body, wheels, tails, tail, exhaust } = buildCar();
+  const { car, body, wheels, tails, tail, rev, revs, exhaust } = buildCar();
+  const REV_OFF = new THREE.Color('#4a4d55'), REV_ON = new THREE.Color('#ffffff');
   scene.add(car);
 
   // Exhaust smoke: a small pool of soft points left behind in the world, thicker in the cold and when accelerating.
@@ -1393,7 +1413,7 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
   /* Motion */
   let active = false, first = true, raf = 0, last = 0, time = 0;
   let s = 0, vel = 0, accel = 0, W = 1, H = 1, baseFov = 50;
-  let pitch = 0, pitchV = 0, roll = 0, rollV = 0, brakeGlow = 0, travel = false;
+  let pitch = 0, pitchV = 0, roll = 0, rollV = 0, brakeGlow = 0, revGlow = 0, travel = false;
   let px = 0, py = 0, ppx = 0, ppy = 0;
   let tween = 0, hudText = '', dominant = -1;
   const wNow = [0, 0, 0, 0], cTmp = new THREE.Color();
@@ -1557,6 +1577,10 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
     brakeGlow += (braking - brakeGlow) * (1 - Math.exp(-dt * 12));
     tail.color.setRGB(1, 0.12, 0.24).multiplyScalar(1 + brakeGlow * 1.2);
     for (const t of tails) { t.material.opacity = 0.85 + brakeGlow * 0.15; t.scale.setScalar(1.1 + brakeGlow * 0.45); }
+    // Reversing lights while it backs up toward today.
+    revGlow += ((vel < -0.5 ? 1 : 0) - revGlow) * (1 - Math.exp(-dt * 14));
+    rev.color.copy(REV_OFF).lerp(REV_ON, revGlow);
+    for (const r of revs) { r.visible = revGlow > 0.02; r.material.opacity = r.userData.max * revGlow; }
     updateSmoke(dt, clamp(accel * Math.sign(vel || 1) / ACCEL, 0, 1), wNow[0]);
     smokeMat.uniforms.scale.value = (H * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
 
