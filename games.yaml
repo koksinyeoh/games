@@ -39,7 +39,7 @@ backlog:
     released: 2027-01-28
   - name: Control Resonant
     released: 2026-09-24
-  - name: "Assassin's Creed Black Flag Resynced"
+  - name: "Assassin's Creed Black Flag Resynced Deluxe Edition"
     released: 2026-07-09
   - name: 007 First Light
     released: 2026-05-27
@@ -143,10 +143,13 @@ played:
     finished: 2026-10-18
   - name: "Mafia: The Omerta Collection"
     released: 2026-08-14
+    finished: 2026-11-08
   - name: Replaced
     released: 2026-04-14
+    finished: 2026-04
   - name: Cairn
     released: 2026-01-29
+    finished: 2026-02
   - name: Dispatch
     released: 2025-10-22
   - name: "Eriksholm: The Stolen Dream"
@@ -175,8 +178,10 @@ played:
     released: 2023-08-17
   - name: "Oxenfree II: Lost Signals"
     released: 2023-07-12
+    finished: 2026
   - name: Dredge
     released: 2023-03-30
+    finished: 2026
   - name: Hogwarts Legacy
     released: 2023-02-10
   - name: "God of War Ragnarök"
@@ -240,10 +245,12 @@ played:
     released: 2016-06-07
   - name: Quantum Break
     released: 2016
+    finished: 2026-04
   - name: Firewatch
     released: 2016
   - name: Oxenfree
     released: 2016
+    finished: 2026
   - name: Fallout 4
     released: 2015
   - name: "Uncharted: The Nathan Drake Collection"
@@ -276,8 +283,11 @@ played:
     released: 2013-08-20
   - name: Gone Home
     released: 2013-08-15
+    finished: 2026
   - name: "Papers, Please"
     released: 2013-08-08
+    started: 2026-10-26
+    finished: 2026-10-30
   - name: "Need for Speed: Most Wanted"
     released: 2012-10-30
   - name: Prototype 2
