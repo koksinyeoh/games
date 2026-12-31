@@ -117,12 +117,12 @@ function trip(games, today, year) {
   const from = year === today.getFullYear() ? today : new Date(year, 11, 31);
   const inTrip = d => d && d >= y0 && d <= from;
   const ev = [];
+  // One stop a game: where it started, or where it finished if it started in an earlier year.
   for (const g of games) {
-    if (inTrip(g.started)) ev.push({ kind: 'stop', date: g.started, g });
-    if (inTrip(g.finished)) ev.push({ kind: g.started ? 'finish' : 'stop', date: g.finished, g });
+    const date = inTrip(g.started) ? g.started : inTrip(g.finished) ? g.finished : null;
+    if (date) ev.push({ date, g });
   }
-  const order = { finish: 0, stop: 1 };
-  ev.sort((a, b) => b.date - a.date || order[a.kind] - order[b.kind]);
+  ev.sort((a, b) => b.date - a.date);
   let last = START;
   for (const e of ev) { e.s = Math.max(START + ((from - e.date) / DAY) * PER_DAY, last + GAP); last = e.s; }
   const yearEnd = Math.max(START + ((from - y0) / DAY) * PER_DAY, last + 12);
@@ -850,7 +850,7 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin('anonymous');
   const dark = new THREE.MeshStandardMaterial({ color: '#17131c', roughness: 0.55, metalness: 0.4 });
-  const tags = [], flags = [], dots = [];
+  const tags = [], dots = [];
   const boardGeo = {
     rim: new THREE.PlaneGeometry(3.5, 4.6),
     face: new THREE.PlaneGeometry(3.3, 4.4), // 3:4, like IGDB's covers
@@ -979,38 +979,14 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
   let side = -1;
   const lanes = [];
   for (const e of ev) {
-    if (e.kind === 'stop') {
-      side = -side;
-      const color = COLORS[e.g.status] ?? COLORS.played;
-      const pos = board(e.s + 3, side, color, coverMat(e.g), BOARD_STYLES[e.g.hue % BOARD_STYLES.length]);
-      const sub = `${e.date === e.g.finished && !e.g.started ? 'Finished' : 'Started'} ${fmt(e.date)}`;
-      tag(e.s, pos, color, e.g.name, sub, el => openPass(e.g, el));
-      dot(e.s, color, e.g.name);
-    }
-    if (e.kind === 'finish') {
-      const p = at(e.s, -(HALF + 1.5));
-      const grp = new THREE.Group();
-      grp.position.set(p.x, 0, p.z);
-      grp.rotation.y = p.yaw + 0.5;
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.8, 6), dark);
-      pole.position.y = 1.9;
-      const clothGeo = new THREE.PlaneGeometry(1.4, 0.9, 10, 1);
-      clothGeo.translate(0.7, 0, 0);
-      const checker = canvasTex(140, 90, x => {
-        for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) {
-          x.fillStyle = (i + j) % 2 ? '#111' : '#f4f4f4';
-          x.fillRect(i * 20, j * 22.5, 20, 22.5);
-        }
-      });
-      const cloth = new THREE.Mesh(clothGeo, new THREE.MeshBasicMaterial({ map: checker, side: THREE.DoubleSide }));
-      cloth.position.set(0.04, 3.3, 0);
-      grp.add(pole, cloth);
-      scene.add(grp);
-      flags.push({ geo: clothGeo, base: clothGeo.attributes.position.array.slice() });
-      grp.updateMatrixWorld(true);
-      tag(e.s, new THREE.Vector3(0, 4.2, 0).applyMatrix4(grp.matrixWorld), COLORS.played, e.g.name, `Finished ${fmt(e.date)}`, el => openPass(e.g, el));
-      dot(e.s, COLORS.played, `${e.g.name} (finished)`);
-    }
+    side = -side;
+    const color = COLORS[e.g.status] ?? COLORS.played;
+    const pos = board(e.s + 3, side, color, coverMat(e.g), BOARD_STYLES[e.g.hue % BOARD_STYLES.length]);
+    // Both dates when there are both, the year once when they share it: 22 Mar – 28 Mar 2026.
+    const { started: a, finished: b } = e.g;
+    const sub = a && b ? `${a.getFullYear() === b.getFullYear() ? fmt(a).replace(/ \d{4}$/, '') : fmt(a)} – ${fmt(b)}` : a ? `Started ${fmt(a)}` : `Finished ${fmt(b)}`;
+    tag(e.s, pos, color, e.g.name, sub, el => openPass(e.g, el));
+    dot(e.s, color, e.g.name);
   }
 
   // Glowing lines on the road for how long each game was played.
@@ -1584,15 +1560,6 @@ export function createRoad({ games, today, fmt, igdbImg, openPass, year, years, 
     sunLight.target.position.set(f.x, 0, f.z);
     fill.position.set(f.x + 10, 30, f.z + 60);
     fill.target.position.set(f.x, 0, f.z);
-
-    for (const fl of flags) {
-      const p = fl.geo.attributes.position;
-      for (let i = 0; i < p.count; i++) {
-        const x = fl.base[i * 3];
-        p.setZ(i, Math.sin(x * 4 - time * 6) * 0.08 * x);
-      }
-      p.needsUpdate = true;
-    }
 
     updateTags();
     updateHud();
